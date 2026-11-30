@@ -15,4 +15,3 @@ dist
 .idea
 *.iml
 
-static/sw.js
