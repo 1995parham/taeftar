@@ -1,4 +1,12 @@
-export default {
+/** One supplication for each day of Ramadan, in Arabic with its Persian translation. */
+export interface Dua {
+  arabic: string;
+  persian: string;
+  /** The day as a Persian ordinal, e.g. "اول". */
+  day: string;
+}
+
+const duas: Record<string, Dua> = {
   "1": {
     "arabic": "اللَّهُمَّ اجْعَلْ صِيَامِي فِيهِ صِيَامَ الصَّائِمِينَ وَ قِيَامِي فِيهِ قِيَامَ الْقَائِمِينَ وَ نَبِّهْنِي فِيهِ عَنْ نَوْمَةِ الْغَافِلِينَ وَ هَبْ لِي جُرْمِي فِيهِ يَا إِلَهَ الْعَالَمِينَ وَ اعْفُ عَنِّي يَا عَافِياً عَنِ الْمُجْرِمِينَ",
     "persian": "خدايا روزه ام را در اين ماه روزه روزه داران قرار ده، و شب زنده داری ام را شب زنده دارى شب زنده داران، و بيدارم كن در آن از خواب بی خبران، و ببخش گناهم را در آن اى معبود جهانيان، و از من درگذر، اى درگذرنده از گنهكاران.",
@@ -149,4 +157,9 @@ export default {
     "persian": "خدايا روزه ام را در اين ماه، بر پايه آنچه تو و پيامبر آن را مى پسندد مورد سپاس و پذيرش قرار ده، درحالیكه فروعش بر اصولش استوار باشد، به حق سرورمان محمّد و اهل بيت پاكش، و سپاس خداى را پروردگار جهانيان.",
     "day": "سی ام"
   }
+};
+
+/** The supplication of the given day of Ramadan (1 to 30), if there is one. */
+export function duaOfDay(day: number): Dua | undefined {
+  return duas[String(day)];
 }

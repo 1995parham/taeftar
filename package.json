@@ -1,6 +1,6 @@
 {
   "name": "taeftar",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "description": "Ta Eftar - Ramadan countdown timer showing time remaining until Iftar for cities in Iran",
   "author": "Parham Alvani <parham.alvani@gmail.com>",
   "license": "GPL-3.0",
@@ -12,13 +12,28 @@
     "dev": "nuxt dev",
     "build": "nuxt build",
     "generate": "nuxt generate",
-    "start": "nuxt start"
+    "preview": "nuxt preview",
+    "postinstall": "nuxt prepare",
+    "lint": "biome ci",
+    "format": "biome check --write",
+    "typecheck": "nuxt typecheck",
+    "test": "vitest run"
   },
   "dependencies": {
-    "vuex": "^4.1.0"
+    "nuxt": "^4.7.0",
+    "vue": "^3.5.46"
   },
   "devDependencies": {
-    "@nuxt/kit": "^4.3.1",
-    "nuxt": "^4.3.1"
+    "@biomejs/biome": "2.6.9",
+    "typescript": "^6.0.3",
+    "vitest": "^5.1.2",
+    "vue-tsc": "^3.3.14"
+  },
+  "private": true,
+  "type": "module",
+  "overrides": {
+    "readdir-glob": {
+      "minimatch": "^11.0.8"
+    }
   }
 }
