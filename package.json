@@ -37,6 +37,9 @@
     },
     "@mapbox/node-pre-gyp": {
       "tar": "^8.0.5"
+    },
+    "@vercel/nft": {
+      "glob": "^15.0.14"
     }
   }
 }
